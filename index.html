@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitting Note — Fewer size returns for clothing stores</title>
+<meta name="description" content="A size recommender and exchange-first returns flow that helps clothing stores cut size-related returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--denim:#1d3a5f;--denim2:#162c49;--ecru:#f3ecdc;--paper:#fbf7ec;--rust:#b44a24;--rust2:#933a1b;--ink:#1c2430;--mut:#5c6572;--line:#d8cdb4;--tape:#e9c46a;--ok:#2e7d4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--ecru)}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+/* tailor tape strip */
+.tape{height:34px;background:var(--tape);border-bottom:2px solid #c9a13f;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:700;color:#6b5310}
+.tape div{display:inline-block;padding:4px 0}
+.tape span{display:inline-block;width:64px;border-left:2px solid #8a6d1c;padding-left:5px;height:22px;vertical-align:top}
+header{position:sticky;top:0;z-index:20;background:var(--denim);color:#fff}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:28px;padding:16px 24px}
+.logo{font-family:Fraunces,serif;font-size:26px;font-weight:900;letter-spacing:-.02em}.logo i{color:var(--tape);font-style:normal}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}.nav nav a{text-decoration:none;opacity:.88}.nav nav a:hover{opacity:1}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;background:var(--rust);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--rust2)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.small{padding:9px 16px;font-size:14px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+.hero{background:var(--denim);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.35);border-radius:6px;pointer-events:none}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:76px 24px 84px;position:relative}
+.kicker{color:var(--tape);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-size:clamp(44px,6vw,76px);line-height:.98;margin:16px 0 20px;letter-spacing:-.02em}
+.lede{font-size:19px;line-height:1.55;color:#d7e2f0;max-width:34em}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.note{font-size:13px;color:#aebfd4;margin-top:16px}
+/* quiz card = pattern paper */
+.quiz{background:var(--paper);color:var(--ink);border-radius:4px;padding:28px;box-shadow:12px 12px 0 rgba(0,0,0,.25);position:relative}
+.quiz:before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--rust);border-radius:3px;pointer-events:none}
+.quiz h2{font-family:Fraunces,serif;font-size:28px;margin:0 0 4px}
+.quiz .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.progress{height:8px;background:#e7ddc6;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;background:var(--rust);width:20%;transition:width .4s}
+.q{font-weight:800;font-size:17px;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:14px;text-align:left;font-weight:700}
+.opt small{display:block;color:var(--mut);font-weight:500;margin-top:3px}
+.opt:hover{border-color:var(--denim)}.opt.sel{border-color:var(--rust);background:#fdf0e9}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.linkbtn{background:none;border:0;font-weight:700;color:var(--denim);text-decoration:underline}
+.result{text-align:center;padding:8px 0}
+.size-big{font-family:Fraunces,serif;font-size:92px;font-weight:900;color:var(--denim);line-height:1}
+.conf{display:inline-block;background:#e3f0e7;color:var(--ok);font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px}
+.why{text-align:left;background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:16px;margin:18px 0;font-size:14px;line-height:1.6}
+section{padding:84px 0}
+h2.sec{font-family:Fraunces,serif;font-size:clamp(34px,4.4vw,52px);margin:0 0 14px;letter-spacing:-.02em;max-width:16em}
+.sec-lede{color:var(--mut);font-size:17px;line-height:1.6;max-width:42em;margin:0 0 40px}
+.products{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:2px solid var(--denim);background:transparent;color:var(--denim);border-radius:999px;padding:10px 20px;font-weight:800}
+.chip.sel{background:var(--denim);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid var(--denim)}
+th{background:var(--denim);color:#fff;text-align:left;padding:13px 16px;font-size:14px}
+td{padding:12px 16px;border-top:1px dashed var(--line);font-size:15px}
+tr.hl td{background:#fdf0e9;font-weight:800}
+.profile{background:var(--denim);color:#fff;border-radius:4px;padding:30px;position:relative}
+.profile:before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,255,255,.4);pointer-events:none}
+.profile h3{font-family:Fraunces,serif;font-size:26px;margin:0 0 16px}
+.p-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.3);font-size:15px}
+.p-row b{color:var(--tape)}
+/* exchange flow */
+.flow{background:var(--paper);border-top:2px dashed var(--rust);border-bottom:2px dashed var(--rust)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--denim);background:#fff}
+.step{padding:26px;border-right:1.5px dashed var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:Fraunces,serif;font-size:40px;font-weight:900;color:var(--line)}
+.step.on .n{color:var(--rust)}
+.step h3{margin:8px 0;font-size:17px}.step p{color:var(--mut);font-size:14px;line-height:1.55;margin:0}
+.step.done:after{content:"✓";position:absolute;top:18px;right:18px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.flow-ui{margin-top:26px;background:#fff;border:2px solid var(--denim);padding:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.flow-ui h3{margin:0 0 6px;font-size:20px}.flow-ui p{margin:0;color:var(--mut);line-height:1.55;max-width:38em}
+.sizepick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sizepick button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;font-weight:800}
+.sizepick button.sel{border-color:var(--rust);background:#fdf0e9}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:2px solid var(--denim);background:var(--paper)}
+.calc-l{padding:36px}.calc-r{background:var(--denim);color:#fff;padding:36px}
+.slider{margin-bottom:28px}.slider label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.slider label output{color:var(--rust)}
+input[type=range]{width:100%;accent-color:var(--rust);height:28px}
+.big-num{font-family:Fraunces,serif;font-size:clamp(44px,5vw,64px);font-weight:900;color:var(--tape);line-height:1}
+.calc-r .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.3);font-size:15px}
+.fine{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:16px}
+.calc-r .fine{color:#aebfd4}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:820px}
+.price{background:var(--paper);border:2px solid var(--denim);padding:32px;border-radius:4px}
+.price.featured{background:var(--denim);color:#fff;box-shadow:10px 10px 0 var(--rust)}
+.price .amt{font-family:Fraunces,serif;font-size:52px;font-weight:900}
+.price ul{padding-left:20px;line-height:1.9;color:inherit}
+footer{background:var(--denim2);color:#c9d6e8;padding:44px 0;font-size:14px;line-height:1.8}
+footer a{color:var(--tape)}
+@media(max-width:900px){.hero-in,.split,.calc{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.step{border-bottom:1.5px dashed var(--line)}.nav nav{display:none}.flow-ui{grid-template-columns:1fr}.price-row{grid-template-columns:1fr}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.steps{grid-template-columns:1fr}section{padding:56px 0}.quiz{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<header><div class="nav"><div class="logo">Fitting<i>Note</i></div>
+<nav><a href="#quiz">Size finder</a><a href="#profile">Fit profile</a><a href="#exchange">Exchanges</a><a href="#calculator">Return maths</a><a href="#pricing">Pricing</a></nav>
+<a class="btn small" href="#calculator">See what returns cost you</a></div></header>
+
+<div class="hero"><div class="wrap hero-in">
+<div>
+<p class="kicker">For clothing stores on Shopify</p>
+<h1>Most returns are just the wrong size, ordered twice.</h1>
+<p class="lede">Fitting Note asks four quick questions on the product page, recommends one size with a reason the shopper can trust, and turns the returns that still happen into exchanges instead of refunds.</p>
+<div class="hero-cta"><a class="btn" href="#quiz">Try the size finder</a><a class="btn ghost" href="#exchange">See the exchange flow</a></div>
+<p class="note">Concept demo. Every number on this page is simulated so you can test the flow — nothing here is a claim about a real store.</p>
+</div>
+<div class="quiz" id="quiz" aria-live="polite">
+<h2>Find your size</h2><p class="sub">Straight-leg jeans · four questions, about 20 seconds</p>
+<div class="progress"><i id="bar"></i></div>
+<div id="quizBody"></div>
+</div>
+</div></div>
+
+<section id="profile"><div class="wrap">
+<h2 class="sec">One fit profile, remembered for every product.</h2>
+<p class="sec-lede">The answers become a saved profile. Pick a different garment below — the size table and the recommendation change with it, and your recommended row stays marked.</p>
+<div class="products" id="products"></div>
+<div class="split">
+<div><table aria-label="Size table"><thead><tr><th>Size</th><th id="colA">Waist</th><th id="colB">Inseam</th><th>Fit note</th></tr></thead><tbody id="tbody"></tbody></table>
+<p class="fine">Measurements in centimetres. Simulated size data for this concept demo.</p></div>
+<div class="profile"><h3>Your fit profile</h3><div id="profileRows"></div>
+<p style="font-size:13.5px;color:#b9c9dd;line-height:1.6;margin:18px 0 0">Saved in this browser only for the demo. In a live store it would sit on the customer account and pre-fill every product page.</p></div>
+</div></div></section>
+
+<section class="flow" id="exchange"><div class="wrap">
+<h2 class="sec">When it still does not fit, exchange comes first.</h2>
+<p class="sec-lede">A refund ends the sale. An exchange keeps it. Walk through the flow a shopper sees — the replacement ships before the original comes back.</p>
+<div class="steps" id="steps"></div>
+<div class="flow-ui"><div><h3 id="flowTitle"></h3><p id="flowText"></p><div class="sizepick" id="sizepick"></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="linkbtn" id="flowBack">Back</button><button class="btn" id="flowNext">Continue</button></div></div>
+</div></section>
+
+<section id="calculator"><div class="wrap">
+<h2 class="sec">What are size returns costing your store?</h2>
+<p class="sec-lede">Move the sliders to your own numbers. The estimate assumes a size recommender plus exchange-first flow prevents or converts a share of size returns — the share is yours to set, not ours to promise.</p>
+<div class="calc"><div class="calc-l">
+<div class="slider"><label>Orders per month <output id="oOrders"></output></label><input type="range" id="rOrders" min="100" max="20000" step="100" value="2000"></div>
+<div class="slider"><label>Return rate <output id="oRate"></output></label><input type="range" id="rRate" min="5" max="60" value="28"></div>
+<div class="slider"><label>Average order value <output id="oAov"></output></label><input type="range" id="rAov" min="20" max="300" step="5" value="85"></div>
+<div class="slider"><label>Share of size returns prevented or exchanged <output id="oSave"></output></label><input type="range" id="rSave" min="5" max="60" value="30"></div>
+<p class="fine">Assumes 70% of returns are size-related and each return costs $12 in shipping and handling. Both are editable assumptions in a real setup — here they are stated plainly so you can judge the maths.</p>
+</div><div class="calc-r">
+<p style="margin:0 0 8px;font-weight:800">Estimated saving per month</p>
+<div class="big-num" id="saveMonth">$0</div>
+<div class="row"><span>Size returns per month</span><b id="sizeReturns"></b></div>
+<div class="row"><span>Returns avoided / exchanged</span><b id="avoided"></b></div>
+<div class="row"><span>Revenue kept (exchanges)</span><b id="kept"></b></div>
+<div class="row"><span>Shipping &amp; handling saved</span><b id="shipSaved"></b></div>
+<div class="row"><span>Estimated saving per year</span><b id="saveYear"></b></div>
+<p class="fine">Simulated estimate for planning only. Your real result depends on your products, sizing consistency and shoppers.</p>
+</div></div></div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+<h2 class="sec">Simple pricing, sized to your store.</h2>
+<p class="sec-lede">Concept pricing for this demo.</p>
+<div class="price-row">
+<div class="price"><h3>Starter</h3><div class="amt">$29<span style="font-size:18px">/month</span></div>
+<ul><li>Size finder on up to 200 products</li><li>Saved fit profiles</li><li>Exchange-first returns page</li><li>Email support</li></ul>
+<a class="btn ghost" href="mailto:contact.zulfi3402135@icloud.com">Ask about Starter</a></div>
+<div class="price featured"><h3>Growth</h3><div class="amt">$79<span style="font-size:18px">/month</span></div>
+<ul><li>Unlimited products</li><li>Everything in Starter</li><li>Return-reason reporting by product</li><li>Size-table cleanup help</li></ul>
+<a class="btn" href="mailto:contact.zulfi3402135@icloud.com">Ask about Growth</a></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<b style="color:#fff">Fitting Note</b> — a concept demo. All figures simulated.<br>
+Built by Zulfiqar Ali · <a href="https://zulfiqarali.tech">zulfiqarali.tech</a> · <a href="mailto:contact.zulfi3402135@icloud.com">contact.zulfi3402135@icloud.com</a>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// tape strip
+$('#tape').innerHTML=Array.from({length:40},(_,i)=>`<span>${i+1}</span>`).join('');
+/* ---------- quiz ---------- */
+const QUESTIONS=[
+ {q:'What size do you usually wear in jeans?',opts:[['28','Waist 28'],['30','Waist 30'],['32','Waist 32'],['34','Waist 34']]},
+ {q:'How do jeans usually fit you at the waist?',opts:[['tight','Tight','I often size up'],['true','True to size',''],['loose','Loose','I often size down'],['varies','It varies by brand','']]},
+ {q:'How do you like the leg to sit?',opts:[['slim','Slim and close',''],['straight','Straight','Classic line'],['relaxed','Relaxed','Room to move'],['wide','Wide','']]},
+ {q:'What is your height?',opts:[['short','Under 165 cm',''],['mid','165–178 cm',''],['tall','179–190 cm',''],['xtall','Over 190 cm','']]}
+];
+let step=0,answers=JSON.parse(localStorage.getItem('fn-answers')||'{}');
+function recommend(){
+  let waist=parseInt(answers[0]||'32');
+  if(answers[1]==='tight')waist+=1; if(answers[1]==='loose')waist-=1;
+  const inseam={short:28,mid:30,tall:32,xtall:34}[answers[3]||'mid'];
+  const conf=answers[1]==='varies'?78:(answers[1]==='true'?94:88);
+  return{size:waist+' × '+inseam,waist,inseam,conf};
+}
+function renderQuiz(){
+  const body=$('#quizBody');$('#bar').style.width=((step)/(QUESTIONS.length))*100+'%';
+  if(step>=QUESTIONS.length){
+    const r=recommend();$('#bar').style.width='100%';
+    body.innerHTML=`<div class="result"><p style="margin:0;color:var(--mut);font-weight:700">Your recommended size</p>
+    <div class="size-big">${r.size}</div><span class="conf">${r.conf}% fit confidence</span>
+    <div class="why"><b>Why this size:</b> you usually wear a ${answers[0]} waist and find jeans ${{tight:'tight, so we added one inch',true:'true to size, so we kept your usual waist',loose:'loose, so we took one inch off',varies:'inconsistent between brands, so we stayed with your usual waist and flagged lower confidence'}[answers[1]]}. Inseam ${r.inseam} matches your height, and the ${answers[2]} leg is cut with ${answers[2]==='slim'?'a close taper':answers[2]==='wide'?'extra drape':'a clean straight fall'}.</div>
+    <button class="btn" id="saveProfile">Save to my fit profile</button>
+    <div style="margin-top:14px"><button class="linkbtn" id="restart">Start again</button></div></div>`;
+    $('#restart').onclick=()=>{step=0;answers={};renderQuiz()};
+    $('#saveProfile').onclick=e=>{localStorage.setItem('fn-answers',JSON.stringify(answers));e.target.textContent='Saved ✓';renderProfile();renderTable();};
+    return;
+  }
+  const Q=QUESTIONS[step];
+  body.innerHTML=`<p class="q">${step+1}. ${Q.q}</p><div class="opts">${Q.opts.map(o=>`<button class="opt ${answers[step]===o[0]?'sel':''}" data-v="${o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div>
+  <div class="quiz-foot"><button class="linkbtn" id="qBack" ${step===0?'style="visibility:hidden"':''}>Back</button><span style="color:var(--mut);font-size:13px">Question ${step+1} of ${QUESTIONS.length}</span></div>`;
+  body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{answers[step]=b.dataset.v;step++;renderQuiz();});
+  const back=$('#qBack');if(back)back.onclick=()=>{step--;renderQuiz();};
+}
+renderQuiz();
+/* ---------- products + profile ---------- */
+const PRODUCTS={
+ 'Straight-leg jeans':{a:'Waist',b:'Inseam',rows:[['28 × 30','71','76','Slim through hip'],['30 × 30','76','76','True straight'],['32 × 32','81','81','True straight'],['34 × 32','86','81','Relaxed hip'],['36 × 34','91','86','Relaxed hip']],rec:()=>{const r=recommend();const i=[28,30,32,34,36].indexOf(r.waist%2?r.waist+1:r.waist);return Math.max(0,i);}},
+ 'Oxford shirt':{a:'Chest',b:'Sleeve',rows:[['S','96','84','Trim'],['M','102','86','Regular'],['L','108','88','Regular'],['XL','114','90','Relaxed'],['XXL','120','92','Relaxed']],rec:()=>{const w=parseInt(answers[0]||'32');return w<=28?0:w<=30?1:w<=32?2:w<=34?3:4;}},
+ 'Wrap dress':{a:'Bust',b:'Waist',rows:[['6','84','66','Adjustable tie'],['8','88','70','Adjustable tie'],['10','92','74','Adjustable tie'],['12','97','79','Adjustable tie'],['14','102','84','Adjustable tie']],rec:()=>2},
+ 'Trail shoe':{a:'Foot length',b:'Width',rows:[['UK 7','25.7','Standard','Half size up for trails'],['UK 8','26.5','Standard','True to size'],['UK 9','27.4','Standard','True to size'],['UK 10','28.3','Wide option','True to size'],['UK 11','29.2','Wide option','True to size']],rec:()=>2}
+};
+let product='Straight-leg jeans';
+$('#products').innerHTML=Object.keys(PRODUCTS).map(p=>`<button class="chip ${p===product?'sel':''}" data-p="${p}">${p}</button>`).join('');
+$('#products').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{product=c.dataset.p;document.querySelectorAll('#products .chip').forEach(x=>x.classList.toggle('sel',x===c));renderTable();});
+function renderTable(){
+  const P=PRODUCTS[product];$('#colA').textContent=P.a;$('#colB').textContent=P.b;
+  const rec=P.rec();
+  $('#tbody').innerHTML=P.rows.map((r,i)=>`<tr class="${i===rec?'hl':''}"><td>${r[0]}${i===rec?' ← your size':''}</td><td>${r[1]} cm</td><td>${r[2]}${product==='Trail shoe'?'':' cm'}</td><td>${r[3]}</td></tr>`).join('');
+}
+function renderProfile(){
+  const r=recommend();
+  const rows=[['Usual jeans waist',answers[0]||'Not answered yet'],['Waist fit',({tight:'Runs tight',true:'True to size',loose:'Runs loose',varies:'Varies by brand'})[answers[1]]||'—'],['Preferred leg',answers[2]?answers[2][0].toUpperCase()+answers[2].slice(1):'—'],['Height band',({short:'Under 165 cm',mid:'165–178 cm',tall:'179–190 cm',xtall:'Over 190 cm'})[answers[3]]||'—'],['Recommended jeans',Object.keys(answers).length?r.size:'Answer the quiz above']];
+  $('#profileRows').innerHTML=rows.map(x=>`<div class="p-row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+}
+renderTable();renderProfile();
+/* ---------- exchange flow ---------- */
+const FLOW=[
+ {t:'Tell us what felt off',h:'What did not fit?',p:'The shopper picks a reason in plain words. That reason is stored against the product, so sizing problems show up per item, not as a vague return rate.',pick:['Waist too tight','Waist too loose','Too long','Too short']},
+ {t:'Pick the new size',h:'We suggest the size that fixes it',p:'Based on the reason and the fit profile, one size is recommended first — not a blank size grid. The shopper can still choose any other size.',pick:['30 × 30','31 × 30','32 × 30','33 × 30']},
+ {t:'Replacement ships first',h:'New pair on its way today',p:'The exchange order is created immediately and ships before the original is returned. The sale stays alive while the shopper waits.',pick:[]},
+ {t:'Send the original back',h:'Label ready, 30 days to post it',p:'A prepaid label and a gentle reminder. If the original never arrives, the card on file is charged — stated clearly before the shopper confirms.',pick:[]}
+];
+let fstep=0,fpick={};
+function renderFlow(){
+  $('#steps').innerHTML=FLOW.map((s,i)=>`<div class="step ${i===fstep?'on':''} ${i<fstep?'done':''}"><div class="n">0${i+1}</div><h3>${s.t}</h3><p>${s.p}</p></div>`).join('');
+  $('#flowTitle').textContent=FLOW[fstep].h;$('#flowText').textContent=FLOW[fstep].p;
+  $('#sizepick').innerHTML=FLOW[fstep].pick.map(o=>`<button class="${fpick[fstep]===o?'sel':''}" data-v="${o}">${o}</button>`).join('');
+  $('#sizepick').querySelectorAll('button').forEach(b=>b.onclick=()=>{fpick[fstep]=b.dataset.v;renderFlow();});
+  $('#flowNext').textContent=fstep===FLOW.length-1?'Finish — exchange confirmed ✓':'Continue';
+  $('#flowBack').style.visibility=fstep===0?'hidden':'visible';
+}
+$('#flowNext').onclick=()=>{if(fstep<FLOW.length-1){fstep++;renderFlow();}else{$('#flowTitle').textContent='Exchange confirmed (simulated)';$('#flowText').textContent=`Reason: ${fpick[0]||'not chosen'} · New size: ${fpick[1]||'recommended size'}. In a live store the shopper would now get tracking for the replacement and a label for the original.`;$('#sizepick').innerHTML='';}};
+$('#flowBack').onclick=()=>{if(fstep>0){fstep--;renderFlow();}};
+renderFlow();
+/* ---------- calculator ---------- */
+const money=n=>'$'+Math.round(n).toLocaleString();
+function calc(){
+  const orders=+$('#rOrders').value,rate=+$('#rRate').value,aov=+$('#rAov').value,save=+$('#rSave').value;
+  $('#oOrders').textContent=orders.toLocaleString();$('#oRate').textContent=rate+'%';$('#oAov').textContent=money(aov);$('#oSave').textContent=save+'%';
+  const sizeReturns=orders*rate/100*0.7, avoided=sizeReturns*save/100;
+  const kept=avoided*aov*0.6, ship=avoided*12, total=kept+ship;
+  $('#saveMonth').textContent=money(total);$('#sizeReturns').textContent=Math.round(sizeReturns).toLocaleString();
+  $('#avoided').textContent=Math.round(avoided).toLocaleString();$('#kept').textContent=money(kept);
+  $('#shipSaved').textContent=money(ship);$('#saveYear').textContent=money(total*12);
+}
+['rOrders','rRate','rAov','rSave'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+</script></body></html>
